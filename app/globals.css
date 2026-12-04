@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+/*
+ * Sentinel design tokens (PLAN.md §8).
+ * Chart series colors were validated for this surface with the dataviz validator:
+ *   node scripts/validate_palette.js "#63AD58,#9887ef" --mode dark --surface "#0F140F"  -> all checks pass
+ * Red vs green fails colorblind separation (deutan ΔE 0.2), so "anomalous" is violet, not red.
+ * Status colors (good / warning / critical) are reserved for risk and health, always with an icon + label.
+ */
+@theme inline {
+  --color-bg: #0a0e0a;
+  --color-panel: #0f140f;
+  --color-panel-2: #141b14;
+  --color-line: #1e2a1e;
+  --color-axis: #3b4b33;
+  --color-ink: #c8e6c9;
+  --color-ink-strong: #ffffff;
+  --color-muted: #8daa8d;
+  --color-accent: #00ff00;
+  --color-g1: #61cf5a;
+  --color-g2: #63ad58;
+  --color-g3: #50864c;
+  --color-g4: #3e6a3d;
+  --color-g5: #3b4b33;
+  --color-normal: #63ad58;
+  --color-anomalous: #9887ef;
+  --color-good: #0aac23;
+  --color-warning: #fbb315;
+  --color-critical: #dc3c3d;
+  --font-sans: var(--font-geist-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "Cascadia Code", monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: #3e6a3d;
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Data tables: hairline rows, tabular figures, mono for request data. */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+.data-table th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--color-line);
+  white-space: nowrap;
+}
+.data-table td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--color-line);
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+}
+.data-table tbody tr.clickable {
+  cursor: pointer;
+}
+.data-table tbody tr.clickable:hover,
+.data-table tbody tr.clickable:focus-visible {
+  background: var(--color-panel-2);
+}
+.data-table td.right,
+.data-table th.right {
+  text-align: right;
+}
+
+/* New rows arriving over Realtime fade from a faint accent wash. */
+@keyframes row-in {
+  from {
+    background: rgba(0, 255, 0, 0.1);
+  }
+  to {
+    background: transparent;
+  }
+}
+.row-new {
+  animation: row-in 2.4s ease-out;
+}
+
+@keyframes pulse-dot {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.pulse {
+  animation: pulse-dot 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row-new,
+  .pulse {
+    animation: none;
+  }
+}
+
+/* Refetch keeps the frame: previous render stays, dimmed. */
+.refetching {
+  opacity: 0.55;
+  transition: opacity 0.2s;
+}
+
+/* Recharts: no focus box around the whole SVG on click. */
+.recharts-wrapper:focus,
+.recharts-surface:focus {
+  outline: none;
+}
+.recharts-wrapper:focus-visible {
+  outline: 2px solid var(--color-accent);
+}
