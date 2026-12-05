@@ -20,6 +20,8 @@ MiniShop (Vercel) ──signed event──▶ Sentinel API (Railway) ──▶ S
 
 Click any request row to see its prediction, score against the threshold, and the 20 model features.
 
+Screenshots of the deployed dashboard: [`docs/screenshots/`](docs/screenshots/).
+
 ## Security model
 
 - The browser uses the Supabase **publishable (anon) key** only. The database lets that role

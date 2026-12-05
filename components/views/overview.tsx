@@ -73,7 +73,7 @@ export function OverviewView() {
           )}
         </Panel>
 
-        <div className="grid content-start gap-4">
+        <div className="grid min-w-0 content-start gap-4">
           <Panel title="Risk levels" subtitle="Share of classified requests">
             {a ? <RiskSplit data={a.risk_levels} busy={busy} /> : <ChartPlaceholder loading={analytics.loading} small />}
           </Panel>
