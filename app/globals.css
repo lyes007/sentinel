@@ -136,3 +136,18 @@ body {
 .recharts-wrapper:focus-visible {
   outline: 2px solid var(--color-accent);
 }
+
+/* Status diagram: dashes travel along healthy links. */
+@keyframes flow {
+  to {
+    stroke-dashoffset: -22;
+  }
+}
+.flow-dash {
+  animation: flow 1.2s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-dash {
+    animation: none;
+  }
+}
